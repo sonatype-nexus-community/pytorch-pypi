@@ -1,51 +1,539 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Package Index</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="pypi:repository-version" content="1.1">
+  <meta name="generator" content="cheeseshop">
+  <meta name="cheeseshop-page" content="project">
+  <title>Packages for nvidia-cudnn-cu11</title>
+  <style>
+    @font-face {
+      font-family: "NVIDIA Sans";
+      src: url("https://brand-assets.cne.ngc.nvidia.com/assets/fonts/nvidia-sans/1.0.0/NVIDIASans_Rg.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "NVIDIA Sans";
+      src: url("https://brand-assets.cne.ngc.nvidia.com/assets/fonts/nvidia-sans/1.0.0/NVIDIASans_Bd.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --nv-green: #76b900;
+      --nv-black: #000;
+      --nv-white: #fff;
+      --nv-text: #1a1a1a;
+      --nv-muted: #4b4b4b;
+      --nv-surface: #eee;
+      --nv-border: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--nv-white);
+      color: var(--nv-text);
+      font-family: "NVIDIA Sans", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline 1px var(--nv-green);
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: 16px;
+      padding: 8px 16px;
+      background: var(--nv-black);
+      color: var(--nv-white);
+      transform: translateY(-200%);
+      z-index: 1;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .nv-header {
+      background: var(--nv-black);
+    }
+
+    .brand-container,
+    main,
+    .nv-footer-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-inline: clamp(24px, 5vw, 68px);
+    }
+
+    .brand-container {
+      display: flex;
+      padding-block: 14px;
+    }
+
+    .brand-container > * {
+      display: inline-flex;
+      color: var(--nv-white);
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    main {
+      padding-block: 48px 64px;
+      flex: 1;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: var(--nv-black);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .page-description {
+      margin: 0 0 32px;
+      color: var(--nv-muted);
+    }
+
+    .nv-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--nv-border);
+      list-style: none;
+    }
+
+    .nv-list > li {
+      border-bottom: 1px solid var(--nv-border);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      color: var(--nv-black);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .nv-list + h2 {
+      margin-top: 48px;
+    }
+
+    h1 + h2,
+    h1 + .usage {
+      margin-top: 32px;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      color: var(--nv-black);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .usage {
+      margin-bottom: 48px;
+    }
+
+    .usage p {
+      margin: 0 0 12px;
+    }
+
+    .usage label {
+      font-weight: 700;
+    }
+
+    .usage select {
+      margin-left: 8px;
+      padding: 4px 8px;
+      border: 1px solid var(--nv-border);
+      background: var(--nv-white);
+      color: inherit;
+      font: inherit;
+    }
+
+    pre {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--nv-green);
+      background: var(--nv-surface);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    h1 + .nv-list,
+    h2 + .nv-list {
+      margin-top: 24px;
+    }
+
+    /* Spans stand in for sub-index links until the script below runs. */
+    .nv-list > li > span,
+    .nv-list a {
+      display: block;
+      padding: 16px;
+      border-left: 4px solid transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .nv-list a:hover,
+    .nv-list a:focus-visible {
+      border-left-color: var(--nv-green);
+      background: var(--nv-surface);
+    }
+
+    .nv-footer {
+      background: var(--nv-surface);
+      border-top: 1px solid var(--nv-border);
+      padding-block: 32px;
+    }
+
+    .nv-footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      align-items: center;
+    }
+
+    .footer-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .footer-list>li {
+      margin: 0;
+    }
+
+    .legal-link {
+      color: var(--nv-muted);
+    }
+
+    .copyright {
+      margin: 0;
+      color: var(--nv-muted);
+      font-size: 14px;
+    }
+  </style>
 </head>
+
 <body>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.8.1.3-py3-none-manylinux1_x86_64.whl#sha256=37b570fa240b2d30b9ff28bdfef4000e73a25182485616af18adfdc6ead8381f">nvidia_cudnn_cu11-8.8.1.3-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.0.131-py3-none-manylinux1_x86_64.whl#sha256=aab84ba2a90784f786cfa1de4b393921e5f074c46f783cfc9182a1ee5e41fa1f">nvidia_cudnn_cu11-8.9.0.131-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.1.23-py3-none-manylinux1_x86_64.whl#sha256=a43103aaabb39c94087c1de06206acb252693033b2baac1700aa73e316a144f0">nvidia_cudnn_cu11-8.9.1.23-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.2.26-py3-none-manylinux1_x86_64.whl#sha256=e4452e683173adb305369c1b7b3b1e2949fbe9d96495d881e7113ae9ff61f538">nvidia_cudnn_cu11-8.9.2.26-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.4.25-py3-none-manylinux1_x86_64.whl#sha256=bfad1a2e90eeb6e7314afad39e9d731344cfc3220233ece6c04c35e321dedd4a">nvidia_cudnn_cu11-8.9.4.25-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.4.25-py3-none-win_amd64.whl#sha256=c39cf14efb0ae7b4bf7396fba19a13d1c7f035e913fec254b163c3edcfb65fc5">nvidia_cudnn_cu11-8.9.4.25-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.5.29-py3-none-win_amd64.whl#sha256=ba6358cafcbf9ab66887099f5c821dde3968d7b4580cb87c56b548947917b54d">nvidia_cudnn_cu11-8.9.5.29-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.5.30-py3-none-manylinux1_x86_64.whl#sha256=df16c962ecc1c38ab6ca579c058e801c60a3e5e2c5349a2dcb88b29f0351fb6b">nvidia_cudnn_cu11-8.9.5.30-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.6.50-py3-none-manylinux1_x86_64.whl#sha256=319a8f7ca3d65139f1b69998595c7076ae0e4271a325e5dfde50a3ca31f55584">nvidia_cudnn_cu11-8.9.6.50-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.6.50-py3-none-win_amd64.whl#sha256=d8bf273696edfa647a5bfdc1d44247f5a67fd65658fb7630a193b09f3d0e641f">nvidia_cudnn_cu11-8.9.6.50-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.7.29-py3-none-manylinux1_x86_64.whl#sha256=ff7ec4a73b762ace4dc50850d16fe76d9519a7c2d56ac293955d611e900eba00">nvidia_cudnn_cu11-8.9.7.29-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.7.29-py3-none-win_amd64.whl#sha256=f27857a27667678efe52f71f6b15cbe85f2976a41dada8c8cffb4ecea5609aa7">nvidia_cudnn_cu11-8.9.7.29-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.0.0.312-py3-none-manylinux2014_x86_64.whl#sha256=1bb50fa2865bca90a36e8e14b556c4dcbabaa655aab922db3e7760b1f771635b">nvidia_cudnn_cu11-9.0.0.312-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.0.0.312-py3-none-win_amd64.whl#sha256=ffc021dbfe536c999628d19f2f266b8859bf3e3ae3b756e0d232d2cc36a82f30">nvidia_cudnn_cu11-9.0.0.312-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.1.1.17-py3-none-manylinux2014_x86_64.whl#sha256=85edb789550a0d303a8d6ae5abe5b8df3ad2b07b61ee51bd40be4b27be7eb676">nvidia_cudnn_cu11-9.1.1.17-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.1.1.17-py3-none-win_amd64.whl#sha256=ea41fb5c7542bfa068d13c4d6ec88f4bb20e6c672bff8a0787edb964ddd8b998">nvidia_cudnn_cu11-9.1.1.17-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.0.56-py3-none-manylinux_2_27_x86_64.whl#sha256=0805b6287bb522a9dc74281e5ce549ecbdcf50b5ecbdb99d180b72caa0ffae89">nvidia_cudnn_cu11-9.10.0.56-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.0.56-py3-none-win_amd64.whl#sha256=069b7888c8a1e12f935bbe71e8dd4db38d4d265c8ff9bb09852947b4c0cc45e6">nvidia_cudnn_cu11-9.10.0.56-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.1.4-py3-none-manylinux_2_27_x86_64.whl#sha256=c983164d1291d3a0b7d185c68b2ae74ab0967a22a6c1e743b8befb7657f1cb64">nvidia_cudnn_cu11-9.10.1.4-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.1.4-py3-none-win_amd64.whl#sha256=a0e9fd1d9c1035580caf797943a99eb38d7a5f58cd4d4dceb7c3c3d9fd26fb5a">nvidia_cudnn_cu11-9.10.1.4-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl#sha256=e69235a0035588490c971432b5413f85791728089ec97db55aed72f90d7890f2">nvidia_cudnn_cu11-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.2.21-py3-none-win_amd64.whl#sha256=7eda8914b8e9fbb323c6e1c864e4eaf6c717a0c7318c976d1dbedbdcfe648335">nvidia_cudnn_cu11-9.10.2.21-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.0.82-py3-none-manylinux2014_x86_64.whl#sha256=af6599814e34fc1a4bcf8bc488818c869246ab048c39de47136b3069031054ad">nvidia_cudnn_cu11-9.2.0.82-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.0.82-py3-none-win_amd64.whl#sha256=b52bcfcba25710c626bc0d2a6018c32e9b6814c69f21c88fc67b3623387feae5">nvidia_cudnn_cu11-9.2.0.82-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.1.18-py3-none-manylinux2014_x86_64.whl#sha256=e8e6f2c03fb36a59dd4e8463023d2905ee29f45b22c2b346059a435b36de9665">nvidia_cudnn_cu11-9.2.1.18-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.1.18-py3-none-win_amd64.whl#sha256=1a09fb46b5ed488bddf26ef90d3a94807a2cb9c300382a1363815fa3528523ee">nvidia_cudnn_cu11-9.2.1.18-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.3.0.75-py3-none-manylinux2014_x86_64.whl#sha256=9c0db5c7b1b2ae3479961f22bed087b6274bf8d73211d3718268a7a4a23c797f">nvidia_cudnn_cu11-9.3.0.75-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.3.0.75-py3-none-win_amd64.whl#sha256=35f1b7ad65aca04de9bc9afb1f910261abcb5204de54349bf36d519fd180054e">nvidia_cudnn_cu11-9.3.0.75-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.0.50-py3-none-manylinux2014_x86_64.whl#sha256=15ddd1c8e2904f35debb4a0452f4df57eeb9d363e760de5a5c2ca0daba8e545a">nvidia_cudnn_cu11-9.5.0.50-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.0.50-py3-none-win_amd64.whl#sha256=ecf46a9ca869c1628f0ce91c160d53cbd28f0805dca856f85f3e65b4ef3496b1">nvidia_cudnn_cu11-9.5.0.50-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.1.17-py3-none-manylinux_2_28_x86_64.whl#sha256=ca08f0386402c8f85b7ed6008befa5004ff110f762b16d5e31fa17882b2ce26a">nvidia_cudnn_cu11-9.5.1.17-py3-none-manylinux_2_28_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.1.17-py3-none-win_amd64.whl#sha256=ba926bb600c56fd16794e96c11477cda5e244de5c45f4d81b5f4d359c568498f">nvidia_cudnn_cu11-9.5.1.17-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.6.0.74-py3-none-manylinux_2_27_x86_64.whl#sha256=7edfc396eb81b1e540e8d5344888cef8698632e9d361b506b19016e76a3b6d9a">nvidia_cudnn_cu11-9.6.0.74-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.6.0.74-py3-none-win_amd64.whl#sha256=b7ffd36b6229671a02fbb81cd8be4232d457f445b0b0996e7814ecbc2731334d">nvidia_cudnn_cu11-9.6.0.74-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.0.66-py3-none-manylinux_2_27_x86_64.whl#sha256=3fc5612c2df08d70e3242c2e287707e9533f827ee83ff9ca86d8452afbea2614">nvidia_cudnn_cu11-9.7.0.66-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.0.66-py3-none-win_amd64.whl#sha256=c77c7a74967555bb33d62663a04b21ce1e8ce40c3607e468e457be31700a85a4">nvidia_cudnn_cu11-9.7.0.66-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl#sha256=92e18aae5acd806a3b0dcf1fec2eeb044bbee5a6816035da1ea4f7ed18e8ab9e">nvidia_cudnn_cu11-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.1.26-py3-none-win_amd64.whl#sha256=fe7733628f517b16a0c1e4af4bee2d2b63ad5942cba251e32977e25308f8d3eb">nvidia_cudnn_cu11-9.7.1.26-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.8.0.87-py3-none-manylinux_2_27_x86_64.whl#sha256=11aa6d2d6bb3aaa0ce15d06557c729c79b9ecae05679538ef2afc47b8d02bce9">nvidia_cudnn_cu11-9.8.0.87-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.8.0.87-py3-none-win_amd64.whl#sha256=fbf7bfb3a8a250f852ca49b1158bac0cf4d134af84cb3dbdf6085b6fad936632">nvidia_cudnn_cu11-9.8.0.87-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.9.0.52-py3-none-manylinux_2_27_x86_64.whl#sha256=ba9cdf74e812ca4954def922649e456d931f87993541780f7acdfb7cddea0bf5">nvidia_cudnn_cu11-9.9.0.52-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.9.0.52-py3-none-win_amd64.whl#sha256=312a9df8743e53401bad81f67d6aba14af4b9676930cb24bea4b86279736f456">nvidia_cudnn_cu11-9.9.0.52-py3-none-win_amd64.whl</a><br/>
+  <span class="skip-link" data-nav-href="https://pypi.nvidia.com/nvidia-cudnn-cu11/#main-content" hidden>Skip to Content</span>
+  <header class="nv-header">
+    <div class="brand-container">
+      <span data-nav-href="https://pypi.nvidia.com/nvidia-cudnn-cu11/" data-nav-label="Package index home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="117" height="35" viewBox="0 0 117 35"
+          fill="none">
+          <path
+            d="M66.4201 15.476V29.238H70.2437V15.476H66.4201ZM36.3477 15.4573V29.238H40.2045V18.5408L43.2134 18.5513C44.2026 18.5513 44.8877 18.7928 45.3639 19.3097C45.9686 19.9653 46.2154 21.0212 46.2154 22.9532V29.238H49.9518V21.6243C49.9518 16.19 46.5447 15.4573 43.2122 15.4573H36.3477ZM72.5755 15.476V29.2368H78.7757C82.0795 29.2368 83.157 28.678 84.3241 27.4262C85.148 26.5465 85.6804 24.6168 85.6804 22.5075C85.6804 20.5732 85.2295 18.8477 84.4434 17.7732C83.0273 15.8517 80.987 15.476 77.9403 15.476H72.5755ZM76.367 18.472H78.0103C80.3949 18.472 81.9372 19.5605 81.9372 22.385C81.9372 25.2095 80.3949 26.2992 78.0103 26.2992H76.367V18.472ZM60.9085 15.476L57.7183 26.382L54.6613 15.476H50.5347L54.9011 29.2368H60.4104L64.8113 15.476H60.9096H60.9085ZM87.4591 29.2368H91.2827V15.476H87.458V29.2368H87.4591ZM98.176 15.4807L92.8377 29.2322H96.6073L97.4519 26.802H103.769L104.569 29.2322H108.661L103.283 15.4795H98.176V15.4807ZM100.657 17.9902L102.973 24.4325H98.2678L100.657 17.9902Z"
+            fill="#ffffff"></path>
+          <path
+            d="M11.6925 17.7697V15.8762C11.8738 15.8633 12.0563 15.8528 12.2422 15.847C17.3372 15.6837 20.68 20.2978 20.68 20.2978C20.68 20.2978 17.0699 25.3962 13.1992 25.3962C12.6415 25.3962 12.1423 25.3052 11.6925 25.1511V19.4077C13.6766 19.6515 14.0748 20.5417 15.2671 22.5623L17.919 20.2885C17.919 20.2885 15.9831 17.7067 12.7195 17.7067C12.3649 17.7067 12.0253 17.7323 11.6913 17.7685L11.6925 17.7697ZM11.6913 11.5128V14.342C11.8738 14.3268 12.0574 14.3152 12.241 14.3082C19.3259 14.0655 23.9425 20.2162 23.9425 20.2162C23.9425 20.2162 18.6408 26.7705 13.1166 26.7705C12.6105 26.7705 12.1366 26.7227 11.6913 26.6433V28.3922C12.0723 28.4412 12.4671 28.4703 12.8779 28.4703C18.0177 28.4703 21.7358 25.8021 25.3356 22.6428C25.9323 23.1281 28.3754 24.31 28.8781 24.828C25.4549 27.7412 17.4795 30.0885 12.9571 30.0885C12.521 30.0885 12.1022 30.0617 11.6913 30.022V32.479H31.2282V11.514H11.6925L11.6913 11.5128ZM11.6913 25.15V26.6433C6.93708 25.7812 5.6174 20.7575 5.6174 20.7575C5.6174 20.7575 7.89986 18.1862 11.6913 17.7697V19.4077C11.6913 19.4077 11.6867 19.4077 11.6845 19.4077C9.69462 19.165 8.14085 21.055 8.14085 21.055C8.14085 21.055 9.01183 24.2365 11.6925 25.1523L11.6913 25.15ZM3.24888 20.5417C3.24888 20.5417 6.06609 16.3148 11.6925 15.8773V14.3443C5.46134 14.853 0.0644531 20.2185 0.0644531 20.2185C0.0644531 20.2185 3.12036 29.2018 11.6925 30.0243V28.3945C5.40167 27.5895 3.24888 20.5417 3.24888 20.5417Z"
+            fill="#76B900"></path>
+        </svg></span>
+    </div>
+  </header>
+  <main id="main-content">
+    
+    <div>
+      <h1>Packages for nvidia-cudnn-cu11</h1>
+      <p class="page-description">Newest releases appear first.</p>
+      <ul class="nv-list">
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl#sha256=e69235a0035588490c971432b5413f85791728089ec97db55aed72f90d7890f2" data-requires-python="&gt;=3" data-core-metadata="sha256=6f7dafae03c03bb4e539575e4acbaf4935214c4aab8b9e35903c67015ddd8388" data-dist-info-metadata="sha256=6f7dafae03c03bb4e539575e4acbaf4935214c4aab8b9e35903c67015ddd8388"
+          >nvidia_cudnn_cu11-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.2.21-py3-none-win_amd64.whl#sha256=7eda8914b8e9fbb323c6e1c864e4eaf6c717a0c7318c976d1dbedbdcfe648335" data-requires-python="&gt;=3" data-core-metadata="sha256=6f7dafae03c03bb4e539575e4acbaf4935214c4aab8b9e35903c67015ddd8388" data-dist-info-metadata="sha256=6f7dafae03c03bb4e539575e4acbaf4935214c4aab8b9e35903c67015ddd8388"
+          >nvidia_cudnn_cu11-9.10.2.21-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.1.4-py3-none-manylinux_2_27_x86_64.whl#sha256=c983164d1291d3a0b7d185c68b2ae74ab0967a22a6c1e743b8befb7657f1cb64" data-requires-python="&gt;=3" data-core-metadata="sha256=22cffeb21c02e98b44f4f5b91c137133a837ec6ee0d9de42ac9b6c4cf652306d" data-dist-info-metadata="sha256=22cffeb21c02e98b44f4f5b91c137133a837ec6ee0d9de42ac9b6c4cf652306d"
+          >nvidia_cudnn_cu11-9.10.1.4-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.1.4-py3-none-win_amd64.whl#sha256=a0e9fd1d9c1035580caf797943a99eb38d7a5f58cd4d4dceb7c3c3d9fd26fb5a" data-requires-python="&gt;=3" data-core-metadata="sha256=22cffeb21c02e98b44f4f5b91c137133a837ec6ee0d9de42ac9b6c4cf652306d" data-dist-info-metadata="sha256=22cffeb21c02e98b44f4f5b91c137133a837ec6ee0d9de42ac9b6c4cf652306d"
+          >nvidia_cudnn_cu11-9.10.1.4-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.0.56-py3-none-manylinux_2_27_x86_64.whl#sha256=0805b6287bb522a9dc74281e5ce549ecbdcf50b5ecbdb99d180b72caa0ffae89" data-requires-python="&gt;=3" data-core-metadata="sha256=35ed0f84a3532b15caa40a8942ae8c65f388d1384facd0a4d91b75828835fc17" data-dist-info-metadata="sha256=35ed0f84a3532b15caa40a8942ae8c65f388d1384facd0a4d91b75828835fc17"
+          >nvidia_cudnn_cu11-9.10.0.56-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.10.0.56-py3-none-win_amd64.whl#sha256=069b7888c8a1e12f935bbe71e8dd4db38d4d265c8ff9bb09852947b4c0cc45e6" data-requires-python="&gt;=3" data-core-metadata="sha256=35ed0f84a3532b15caa40a8942ae8c65f388d1384facd0a4d91b75828835fc17" data-dist-info-metadata="sha256=35ed0f84a3532b15caa40a8942ae8c65f388d1384facd0a4d91b75828835fc17"
+          >nvidia_cudnn_cu11-9.10.0.56-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.9.0.52-py3-none-manylinux_2_27_x86_64.whl#sha256=ba9cdf74e812ca4954def922649e456d931f87993541780f7acdfb7cddea0bf5" data-requires-python="&gt;=3" data-core-metadata="sha256=a21db8fdf50bb1e2acc419b871f0fb48260b0c602cadc9ad8d076f1381883f82" data-dist-info-metadata="sha256=a21db8fdf50bb1e2acc419b871f0fb48260b0c602cadc9ad8d076f1381883f82"
+          >nvidia_cudnn_cu11-9.9.0.52-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.9.0.52-py3-none-win_amd64.whl#sha256=312a9df8743e53401bad81f67d6aba14af4b9676930cb24bea4b86279736f456" data-requires-python="&gt;=3" data-core-metadata="sha256=a21db8fdf50bb1e2acc419b871f0fb48260b0c602cadc9ad8d076f1381883f82" data-dist-info-metadata="sha256=a21db8fdf50bb1e2acc419b871f0fb48260b0c602cadc9ad8d076f1381883f82"
+          >nvidia_cudnn_cu11-9.9.0.52-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.8.0.87-py3-none-manylinux_2_27_x86_64.whl#sha256=11aa6d2d6bb3aaa0ce15d06557c729c79b9ecae05679538ef2afc47b8d02bce9" data-requires-python="&gt;=3" data-core-metadata="sha256=52bb760d8634004eb00ce8790365b2aab4611e804dcbf71d4def49ab38439c07" data-dist-info-metadata="sha256=52bb760d8634004eb00ce8790365b2aab4611e804dcbf71d4def49ab38439c07"
+          >nvidia_cudnn_cu11-9.8.0.87-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.8.0.87-py3-none-win_amd64.whl#sha256=fbf7bfb3a8a250f852ca49b1158bac0cf4d134af84cb3dbdf6085b6fad936632" data-requires-python="&gt;=3" data-core-metadata="sha256=52bb760d8634004eb00ce8790365b2aab4611e804dcbf71d4def49ab38439c07" data-dist-info-metadata="sha256=52bb760d8634004eb00ce8790365b2aab4611e804dcbf71d4def49ab38439c07"
+          >nvidia_cudnn_cu11-9.8.0.87-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl#sha256=92e18aae5acd806a3b0dcf1fec2eeb044bbee5a6816035da1ea4f7ed18e8ab9e" data-requires-python="&gt;=3" data-core-metadata="sha256=577020c79ec63e835096db66a0b5973ff38352f835d4fb8550b9a2d51ca547ed" data-dist-info-metadata="sha256=577020c79ec63e835096db66a0b5973ff38352f835d4fb8550b9a2d51ca547ed"
+          >nvidia_cudnn_cu11-9.7.1.26-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.1.26-py3-none-win_amd64.whl#sha256=fe7733628f517b16a0c1e4af4bee2d2b63ad5942cba251e32977e25308f8d3eb" data-requires-python="&gt;=3" data-core-metadata="sha256=577020c79ec63e835096db66a0b5973ff38352f835d4fb8550b9a2d51ca547ed" data-dist-info-metadata="sha256=577020c79ec63e835096db66a0b5973ff38352f835d4fb8550b9a2d51ca547ed"
+          >nvidia_cudnn_cu11-9.7.1.26-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.0.66-py3-none-manylinux_2_27_x86_64.whl#sha256=3fc5612c2df08d70e3242c2e287707e9533f827ee83ff9ca86d8452afbea2614" data-requires-python="&gt;=3" data-core-metadata="sha256=e86eabbeb50992842e43276a5a597a63ac73b0f9134c63672c02c7452b521563" data-dist-info-metadata="sha256=e86eabbeb50992842e43276a5a597a63ac73b0f9134c63672c02c7452b521563"
+          >nvidia_cudnn_cu11-9.7.0.66-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.7.0.66-py3-none-win_amd64.whl#sha256=c77c7a74967555bb33d62663a04b21ce1e8ce40c3607e468e457be31700a85a4" data-requires-python="&gt;=3" data-core-metadata="sha256=e86eabbeb50992842e43276a5a597a63ac73b0f9134c63672c02c7452b521563" data-dist-info-metadata="sha256=e86eabbeb50992842e43276a5a597a63ac73b0f9134c63672c02c7452b521563"
+          >nvidia_cudnn_cu11-9.7.0.66-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.6.0.74-py3-none-manylinux_2_27_x86_64.whl#sha256=7edfc396eb81b1e540e8d5344888cef8698632e9d361b506b19016e76a3b6d9a" data-requires-python="&gt;=3" data-core-metadata="sha256=d66ddb1f0724fa9db7c8204fc742e8089d1f521e8134f7e1f10375ee2d1fe931" data-dist-info-metadata="sha256=d66ddb1f0724fa9db7c8204fc742e8089d1f521e8134f7e1f10375ee2d1fe931"
+          >nvidia_cudnn_cu11-9.6.0.74-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.6.0.74-py3-none-win_amd64.whl#sha256=b7ffd36b6229671a02fbb81cd8be4232d457f445b0b0996e7814ecbc2731334d" data-requires-python="&gt;=3" data-core-metadata="sha256=d66ddb1f0724fa9db7c8204fc742e8089d1f521e8134f7e1f10375ee2d1fe931" data-dist-info-metadata="sha256=d66ddb1f0724fa9db7c8204fc742e8089d1f521e8134f7e1f10375ee2d1fe931"
+          >nvidia_cudnn_cu11-9.6.0.74-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.1.17-py3-none-manylinux_2_28_x86_64.whl#sha256=ca08f0386402c8f85b7ed6008befa5004ff110f762b16d5e31fa17882b2ce26a" data-requires-python="&gt;=3" data-core-metadata="sha256=b635163e20dd8d25a44a3191ba5c72fa4837c5652b7a8538be1f87f2c4c09612" data-dist-info-metadata="sha256=b635163e20dd8d25a44a3191ba5c72fa4837c5652b7a8538be1f87f2c4c09612"
+          >nvidia_cudnn_cu11-9.5.1.17-py3-none-manylinux_2_28_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.1.17-py3-none-win_amd64.whl#sha256=ba926bb600c56fd16794e96c11477cda5e244de5c45f4d81b5f4d359c568498f" data-requires-python="&gt;=3" data-core-metadata="sha256=b635163e20dd8d25a44a3191ba5c72fa4837c5652b7a8538be1f87f2c4c09612" data-dist-info-metadata="sha256=b635163e20dd8d25a44a3191ba5c72fa4837c5652b7a8538be1f87f2c4c09612"
+          >nvidia_cudnn_cu11-9.5.1.17-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.0.50-py3-none-manylinux2014_x86_64.whl#sha256=15ddd1c8e2904f35debb4a0452f4df57eeb9d363e760de5a5c2ca0daba8e545a" data-requires-python="&gt;=3" data-core-metadata="sha256=928d12d5e8371f616e1cbcc00ca191e39e0e302e722a03b46bb9f0b142928493" data-dist-info-metadata="sha256=928d12d5e8371f616e1cbcc00ca191e39e0e302e722a03b46bb9f0b142928493"
+          >nvidia_cudnn_cu11-9.5.0.50-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.5.0.50-py3-none-win_amd64.whl#sha256=ecf46a9ca869c1628f0ce91c160d53cbd28f0805dca856f85f3e65b4ef3496b1" data-requires-python="&gt;=3" data-core-metadata="sha256=928d12d5e8371f616e1cbcc00ca191e39e0e302e722a03b46bb9f0b142928493" data-dist-info-metadata="sha256=928d12d5e8371f616e1cbcc00ca191e39e0e302e722a03b46bb9f0b142928493"
+          >nvidia_cudnn_cu11-9.5.0.50-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.3.0.75-py3-none-manylinux2014_x86_64.whl#sha256=9c0db5c7b1b2ae3479961f22bed087b6274bf8d73211d3718268a7a4a23c797f" data-requires-python="&gt;=3" data-core-metadata="sha256=623c1af7bb6038546c950ec846a1b5d5d7c70b074e9d46f9fa68a877a35c9bc9" data-dist-info-metadata="sha256=623c1af7bb6038546c950ec846a1b5d5d7c70b074e9d46f9fa68a877a35c9bc9"
+          >nvidia_cudnn_cu11-9.3.0.75-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.3.0.75-py3-none-win_amd64.whl#sha256=35f1b7ad65aca04de9bc9afb1f910261abcb5204de54349bf36d519fd180054e" data-requires-python="&gt;=3" data-core-metadata="sha256=4cdf6469042fdcb5b48c4df4461e81ecffbeea43d4b9f7c9d095c8e938738844" data-dist-info-metadata="sha256=4cdf6469042fdcb5b48c4df4461e81ecffbeea43d4b9f7c9d095c8e938738844"
+          >nvidia_cudnn_cu11-9.3.0.75-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.1.18-py3-none-manylinux2014_x86_64.whl#sha256=e8e6f2c03fb36a59dd4e8463023d2905ee29f45b22c2b346059a435b36de9665" data-requires-python="&gt;=3" data-core-metadata="sha256=e059acad8ebe7058a172500d8a13ac57630b2999f08d7fab85190f9d1546a1f6" data-dist-info-metadata="sha256=e059acad8ebe7058a172500d8a13ac57630b2999f08d7fab85190f9d1546a1f6"
+          >nvidia_cudnn_cu11-9.2.1.18-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.1.18-py3-none-win_amd64.whl#sha256=1a09fb46b5ed488bddf26ef90d3a94807a2cb9c300382a1363815fa3528523ee" data-requires-python="&gt;=3" data-core-metadata="sha256=5310bf5602319b2b70833ef838e0e5a8fca6fb7abd00433548db27cb24d647d3" data-dist-info-metadata="sha256=5310bf5602319b2b70833ef838e0e5a8fca6fb7abd00433548db27cb24d647d3"
+          >nvidia_cudnn_cu11-9.2.1.18-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.0.82-py3-none-manylinux2014_x86_64.whl#sha256=af6599814e34fc1a4bcf8bc488818c869246ab048c39de47136b3069031054ad" data-requires-python="&gt;=3" data-core-metadata="sha256=a988868c6c21d948fd485feceb04b5295e8c69ba5b89efa1efc9615a1f6d76d3" data-dist-info-metadata="sha256=a988868c6c21d948fd485feceb04b5295e8c69ba5b89efa1efc9615a1f6d76d3"
+          >nvidia_cudnn_cu11-9.2.0.82-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.2.0.82-py3-none-win_amd64.whl#sha256=b52bcfcba25710c626bc0d2a6018c32e9b6814c69f21c88fc67b3623387feae5" data-requires-python="&gt;=3" data-core-metadata="sha256=d2dd60e1b7c6767b9d1d8c69ab4be8e6462d853585b403654faa494786c7f48a" data-dist-info-metadata="sha256=d2dd60e1b7c6767b9d1d8c69ab4be8e6462d853585b403654faa494786c7f48a"
+          >nvidia_cudnn_cu11-9.2.0.82-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.1.1.17-py3-none-manylinux2014_x86_64.whl#sha256=85edb789550a0d303a8d6ae5abe5b8df3ad2b07b61ee51bd40be4b27be7eb676" data-requires-python="&gt;=3" data-core-metadata="sha256=33236a92e7e1e007a81293d6346b4e5afe081080d0a74137a5d86b1ad55beccd" data-dist-info-metadata="sha256=33236a92e7e1e007a81293d6346b4e5afe081080d0a74137a5d86b1ad55beccd"
+          >nvidia_cudnn_cu11-9.1.1.17-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.1.1.17-py3-none-win_amd64.whl#sha256=ea41fb5c7542bfa068d13c4d6ec88f4bb20e6c672bff8a0787edb964ddd8b998" data-requires-python="&gt;=3" data-core-metadata="sha256=ef9967159f93df5f1de10640a23f6a391ef1393a63d1d7b3ffc1a58a763cd968" data-dist-info-metadata="sha256=ef9967159f93df5f1de10640a23f6a391ef1393a63d1d7b3ffc1a58a763cd968"
+          >nvidia_cudnn_cu11-9.1.1.17-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.0.0.312-py3-none-manylinux2014_x86_64.whl#sha256=1bb50fa2865bca90a36e8e14b556c4dcbabaa655aab922db3e7760b1f771635b" data-requires-python="&gt;=3" data-core-metadata="sha256=84320b0263ea0dfca7e30513147cc7e7e649b971998f4e013a1f3e1cf7d36793" data-dist-info-metadata="sha256=84320b0263ea0dfca7e30513147cc7e7e649b971998f4e013a1f3e1cf7d36793"
+          >nvidia_cudnn_cu11-9.0.0.312-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-9.0.0.312-py3-none-win_amd64.whl#sha256=ffc021dbfe536c999628d19f2f266b8859bf3e3ae3b756e0d232d2cc36a82f30" data-requires-python="&gt;=3" data-core-metadata="sha256=c184758f6e472701cd4cb080f9bc4336e2b1e13151f330699ea0ceb3063c5b72" data-dist-info-metadata="sha256=c184758f6e472701cd4cb080f9bc4336e2b1e13151f330699ea0ceb3063c5b72"
+          >nvidia_cudnn_cu11-9.0.0.312-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.7.29-py3-none-manylinux1_x86_64.whl#sha256=ff7ec4a73b762ace4dc50850d16fe76d9519a7c2d56ac293955d611e900eba00" data-requires-python="&gt;=3" data-core-metadata="sha256=52c6792ebe2dce4ba7d50e37f1fc73dd1cada79e5738965e3d1d2cbca56fafd0" data-dist-info-metadata="sha256=52c6792ebe2dce4ba7d50e37f1fc73dd1cada79e5738965e3d1d2cbca56fafd0"
+          >nvidia_cudnn_cu11-8.9.7.29-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.7.29-py3-none-win_amd64.whl#sha256=f27857a27667678efe52f71f6b15cbe85f2976a41dada8c8cffb4ecea5609aa7" data-requires-python="&gt;=3" data-core-metadata="sha256=9329ad72af87d7a379bd557f705b8058c0a1bb7f144a7bfa3495af219fa9a976" data-dist-info-metadata="sha256=9329ad72af87d7a379bd557f705b8058c0a1bb7f144a7bfa3495af219fa9a976"
+          >nvidia_cudnn_cu11-8.9.7.29-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.6.50-py3-none-manylinux1_x86_64.whl#sha256=319a8f7ca3d65139f1b69998595c7076ae0e4271a325e5dfde50a3ca31f55584" data-requires-python="&gt;=3" data-core-metadata="sha256=62628dc0b53787d7dc50f9346bc0c785b20571575e7c53580a527ee8af1c2324" data-dist-info-metadata="sha256=62628dc0b53787d7dc50f9346bc0c785b20571575e7c53580a527ee8af1c2324"
+          >nvidia_cudnn_cu11-8.9.6.50-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.6.50-py3-none-win_amd64.whl#sha256=d8bf273696edfa647a5bfdc1d44247f5a67fd65658fb7630a193b09f3d0e641f" data-requires-python="&gt;=3" data-core-metadata="sha256=183085c6e049e8d61b90ebd86792aafed12a0dc91046f14b84e875ff91a22cf5" data-dist-info-metadata="sha256=183085c6e049e8d61b90ebd86792aafed12a0dc91046f14b84e875ff91a22cf5"
+          >nvidia_cudnn_cu11-8.9.6.50-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.5.30-py3-none-manylinux1_x86_64.whl#sha256=df16c962ecc1c38ab6ca579c058e801c60a3e5e2c5349a2dcb88b29f0351fb6b" data-requires-python="&gt;=3" data-core-metadata="sha256=cbe64fe1b27e70fd6c16d01d735a23292d7e3e702fe211f23986865e2b7c1619" data-dist-info-metadata="sha256=cbe64fe1b27e70fd6c16d01d735a23292d7e3e702fe211f23986865e2b7c1619"
+          >nvidia_cudnn_cu11-8.9.5.30-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.5.29-py3-none-win_amd64.whl#sha256=ba6358cafcbf9ab66887099f5c821dde3968d7b4580cb87c56b548947917b54d" data-requires-python="&gt;=3" data-core-metadata="sha256=1ed231860f658ccd2979ce58e41d9a90ecf0fecd08a1ca71580a44e6f812f275" data-dist-info-metadata="sha256=1ed231860f658ccd2979ce58e41d9a90ecf0fecd08a1ca71580a44e6f812f275"
+          >nvidia_cudnn_cu11-8.9.5.29-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.4.25-py3-none-manylinux1_x86_64.whl#sha256=bfad1a2e90eeb6e7314afad39e9d731344cfc3220233ece6c04c35e321dedd4a" data-requires-python="&gt;=3" data-core-metadata="sha256=c1f2bad2df93c727430fee3909fda93f1f3bf82c56bcf98429eebead5c135443" data-dist-info-metadata="sha256=c1f2bad2df93c727430fee3909fda93f1f3bf82c56bcf98429eebead5c135443"
+          >nvidia_cudnn_cu11-8.9.4.25-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.4.25-py3-none-win_amd64.whl#sha256=c39cf14efb0ae7b4bf7396fba19a13d1c7f035e913fec254b163c3edcfb65fc5" data-requires-python="&gt;=3" data-core-metadata="sha256=9f17f39825598921c9f9cff7053dbbf22ddc3e448689be76de7f45b45875706a" data-dist-info-metadata="sha256=9f17f39825598921c9f9cff7053dbbf22ddc3e448689be76de7f45b45875706a"
+          >nvidia_cudnn_cu11-8.9.4.25-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.2.26-py3-none-manylinux1_x86_64.whl#sha256=e4452e683173adb305369c1b7b3b1e2949fbe9d96495d881e7113ae9ff61f538" data-requires-python="&gt;=3" data-core-metadata="sha256=de5551a68a21c0763ee909fb4c2ad5de1c5a9006eba0188b2f755f73bb18818d" data-dist-info-metadata="sha256=de5551a68a21c0763ee909fb4c2ad5de1c5a9006eba0188b2f755f73bb18818d"
+          >nvidia_cudnn_cu11-8.9.2.26-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.1.23-py3-none-manylinux1_x86_64.whl#sha256=a43103aaabb39c94087c1de06206acb252693033b2baac1700aa73e316a144f0" data-requires-python="&gt;=3" data-core-metadata="sha256=a3fed0ae933cf419688a6dee97e8053a618371ee12c779f5a33f03a5d0e892de" data-dist-info-metadata="sha256=a3fed0ae933cf419688a6dee97e8053a618371ee12c779f5a33f03a5d0e892de"
+          >nvidia_cudnn_cu11-8.9.1.23-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.9.0.131-py3-none-manylinux1_x86_64.whl#sha256=aab84ba2a90784f786cfa1de4b393921e5f074c46f783cfc9182a1ee5e41fa1f" data-requires-python="&gt;=3" data-core-metadata="sha256=0b9ac093d87342520e1a1e03341d2bf5bdab664cf2e9ff454d8897d4e8618232" data-dist-info-metadata="sha256=0b9ac093d87342520e1a1e03341d2bf5bdab664cf2e9ff454d8897d4e8618232"
+          >nvidia_cudnn_cu11-8.9.0.131-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cudnn-cu11/nvidia_cudnn_cu11-8.8.1.3-py3-none-manylinux1_x86_64.whl#sha256=37b570fa240b2d30b9ff28bdfef4000e73a25182485616af18adfdc6ead8381f" data-requires-python="&gt;=3" data-core-metadata="sha256=40738976c701ac6a6853015fb1a68bf327c2d165c944e65c020b374d6b9dbb7f" data-dist-info-metadata="sha256=40738976c701ac6a6853015fb1a68bf327c2d165c944e65c020b374d6b9dbb7f"
+          >nvidia_cudnn_cu11-8.8.1.3-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+      </ul>
+    </div>
+
+  </main>
+  <footer class="nv-footer">
+    <div class="nv-footer-container">
+      <svg class="nv-logo" role="img" aria-label="NVIDIA" xmlns="http://www.w3.org/2000/svg" width="117" height="35" viewBox="0 0 117 35" fill="none">
+        <path
+          d="M66.4201 15.476V29.238H70.2437V15.476H66.4201ZM36.3477 15.4573V29.238H40.2045V18.5408L43.2134 18.5513C44.2026 18.5513 44.8877 18.7928 45.3639 19.3097C45.9686 19.9653 46.2154 21.0212 46.2154 22.9532V29.238H49.9518V21.6243C49.9518 16.19 46.5447 15.4573 43.2122 15.4573H36.3477ZM72.5755 15.476V29.2368H78.7757C82.0795 29.2368 83.157 28.678 84.3241 27.4262C85.148 26.5465 85.6804 24.6168 85.6804 22.5075C85.6804 20.5732 85.2295 18.8477 84.4434 17.7732C83.0273 15.8517 80.987 15.476 77.9403 15.476H72.5755ZM76.367 18.472H78.0103C80.3949 18.472 81.9372 19.5605 81.9372 22.385C81.9372 25.2095 80.3949 26.2992 78.0103 26.2992H76.367V18.472ZM60.9085 15.476L57.7183 26.382L54.6613 15.476H50.5347L54.9011 29.2368H60.4104L64.8113 15.476H60.9096H60.9085ZM87.4591 29.2368H91.2827V15.476H87.458V29.2368H87.4591ZM98.176 15.4807L92.8377 29.2322H96.6073L97.4519 26.802H103.769L104.569 29.2322H108.661L103.283 15.4795H98.176V15.4807ZM100.657 17.9902L102.973 24.4325H98.2678L100.657 17.9902Z"
+          fill="#000000"></path>
+        <path
+          d="M11.6925 17.7697V15.8762C11.8738 15.8633 12.0563 15.8528 12.2422 15.847C17.3372 15.6837 20.68 20.2978 20.68 20.2978C20.68 20.2978 17.0699 25.3962 13.1992 25.3962C12.6415 25.3962 12.1423 25.3052 11.6925 25.1511V19.4077C13.6766 19.6515 14.0748 20.5417 15.2671 22.5623L17.919 20.2885C17.919 20.2885 15.9831 17.7067 12.7195 17.7067C12.3649 17.7067 12.0253 17.7323 11.6913 17.7685L11.6925 17.7697ZM11.6913 11.5128V14.342C11.8738 14.3268 12.0574 14.3152 12.241 14.3082C19.3259 14.0655 23.9425 20.2162 23.9425 20.2162C23.9425 20.2162 18.6408 26.7705 13.1166 26.7705C12.6105 26.7705 12.1366 26.7227 11.6913 26.6433V28.3922C12.0723 28.4412 12.4671 28.4703 12.8779 28.4703C18.0177 28.4703 21.7358 25.8021 25.3356 22.6428C25.9323 23.1281 28.3754 24.31 28.8781 24.828C25.4549 27.7412 17.4795 30.0885 12.9571 30.0885C12.521 30.0885 12.1022 30.0617 11.6913 30.022V32.479H31.2282V11.514H11.6925L11.6913 11.5128ZM11.6913 25.15V26.6433C6.93708 25.7812 5.6174 20.7575 5.6174 20.7575C5.6174 20.7575 7.89986 18.1862 11.6913 17.7697V19.4077C11.6913 19.4077 11.6867 19.4077 11.6845 19.4077C9.69462 19.165 8.14085 21.055 8.14085 21.055C8.14085 21.055 9.01183 24.2365 11.6925 25.1523L11.6913 25.15ZM3.24888 20.5417C3.24888 20.5417 6.06609 16.3148 11.6925 15.8773V14.3443C5.46134 14.853 0.0644531 20.2185 0.0644531 20.2185C0.0644531 20.2185 3.12036 29.2018 11.6925 30.0243V28.3945C5.40167 27.5895 3.24888 20.5417 3.24888 20.5417Z"
+          fill="#76B900"></path>
+      </svg>
+      <ul class="footer-list">
+        <li>
+          <span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</span>
+        </li>
+        <li><span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy
+            Choices</span> </li>
+        <li><span class="legal-link" data-nav-href="https://developer.nvidia.com/legal/terms">Terms of Use</span>
+        </li>
+        <li><span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</span>
+        </li>
+        <li><span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate
+            Policies</span> </li>
+        <li><span class="legal-link" data-nav-href="https://developer.nvidia.com/contact">Contact</span> </li>
+      </ul>
+      <p class="copyright">Copyright © 2026 NVIDIA Corporation</p>
+    </div>
+  </footer>
+  <script>
+    // PEP 503 clients treat every anchor as a project or file link, so pages ship
+    // only package anchors. Navigation links are restored for browsers here.
+    document.querySelectorAll("[data-nav-href]").forEach(function (el) {
+      var link = document.createElement("a");
+      link.href = el.getAttribute("data-nav-href");
+      if (el.className) link.className = el.className;
+      if (el.hasAttribute("data-nav-label")) link.setAttribute("aria-label", el.getAttribute("data-nav-label"));
+      while (el.firstChild) link.appendChild(el.firstChild);
+      el.replaceWith(link);
+    });
+  </script>
+  
 </body>
+
 </html>
