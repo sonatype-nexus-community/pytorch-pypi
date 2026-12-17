@@ -1,64 +1,604 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <title>Package Index</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="pypi:repository-version" content="1.1">
+  <meta name="generator" content="cheeseshop">
+  <meta name="cheeseshop-page" content="project">
+  <title>Packages for nvidia-cusolver-cu12</title>
+  <style>
+    @font-face {
+      font-family: "NVIDIA Sans";
+      src: url("https://brand-assets.cne.ngc.nvidia.com/assets/fonts/nvidia-sans/1.0.0/NVIDIASans_Rg.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "NVIDIA Sans";
+      src: url("https://brand-assets.cne.ngc.nvidia.com/assets/fonts/nvidia-sans/1.0.0/NVIDIASans_Bd.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --nv-green: #76b900;
+      --nv-black: #000;
+      --nv-white: #fff;
+      --nv-text: #1a1a1a;
+      --nv-muted: #4b4b4b;
+      --nv-surface: #eee;
+      --nv-border: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--nv-white);
+      color: var(--nv-text);
+      font-family: "NVIDIA Sans", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline 1px var(--nv-green);
+      text-underline-offset: 4px;
+    }
+
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: 16px;
+      padding: 8px 16px;
+      background: var(--nv-black);
+      color: var(--nv-white);
+      transform: translateY(-200%);
+      z-index: 1;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .nv-header {
+      background: var(--nv-black);
+    }
+
+    .brand-container,
+    main,
+    .nv-footer-container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-inline: clamp(24px, 5vw, 68px);
+    }
+
+    .brand-container {
+      display: flex;
+      padding-block: 14px;
+    }
+
+    .brand-container > * {
+      display: inline-flex;
+      color: var(--nv-white);
+    }
+
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    main {
+      padding-block: 48px 64px;
+      flex: 1;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: var(--nv-black);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .page-description {
+      margin: 0 0 32px;
+      color: var(--nv-muted);
+    }
+
+    .nv-list {
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--nv-border);
+      list-style: none;
+    }
+
+    .nv-list > li {
+      border-bottom: 1px solid var(--nv-border);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      color: var(--nv-black);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .nv-list + h2 {
+      margin-top: 48px;
+    }
+
+    h1 + h2,
+    h1 + .usage {
+      margin-top: 32px;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      color: var(--nv-black);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .usage {
+      margin-bottom: 48px;
+    }
+
+    .usage p {
+      margin: 0 0 12px;
+    }
+
+    .usage label {
+      font-weight: 700;
+    }
+
+    .usage select {
+      margin-left: 8px;
+      padding: 4px 8px;
+      border: 1px solid var(--nv-border);
+      background: var(--nv-white);
+      color: inherit;
+      font: inherit;
+    }
+
+    pre {
+      margin: 0 0 16px;
+      padding: 12px 16px;
+      border-left: 4px solid var(--nv-green);
+      background: var(--nv-surface);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    h1 + .nv-list,
+    h2 + .nv-list {
+      margin-top: 24px;
+    }
+
+    /* Spans stand in for sub-index links until the script below runs. */
+    .nv-list > li > span,
+    .nv-list a {
+      display: block;
+      padding: 16px;
+      border-left: 4px solid transparent;
+      overflow-wrap: anywhere;
+    }
+
+    .nv-list a:hover,
+    .nv-list a:focus-visible {
+      border-left-color: var(--nv-green);
+      background: var(--nv-surface);
+    }
+
+    .nv-footer {
+      background: var(--nv-surface);
+      border-top: 1px solid var(--nv-border);
+      padding-block: 32px;
+    }
+
+    .nv-footer-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      align-items: center;
+    }
+
+    .footer-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .footer-list>li {
+      margin: 0;
+    }
+
+    .legal-link {
+      color: var(--nv-muted);
+    }
+
+    .copyright {
+      margin: 0;
+      color: var(--nv-muted);
+      font-size: 14px;
+    }
+  </style>
 </head>
+
 <body>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia-cusolver-cu12-0.0.1.dev5.tar.gz#sha256=062abc7e3433f167ac3fe4936c4722c4b9e3f0fda2d6e7cbff6621f69780e245">nvidia-cusolver-cu12-0.0.1.dev5.tar.gz</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.2.57-py3-none-manylinux1_x86_64.whl#sha256=3d63b420aac002c2ca4cb825805c7cfb420254b117ba6537a7d8025d56471ee3">nvidia_cusolver_cu12-11.4.2.57-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.2.57-py3-none-win_amd64.whl#sha256=8866cf998e6d1ea2751e23e29c15db871b7fd0cf4a52e7c462927ef8a8fa7f2c">nvidia_cusolver_cu12-11.4.2.57-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.3.1-py3-none-manylinux1_x86_64.whl#sha256=bc388e66d52ac9d1a37f198c77843dd4883d48553fcc220d95fd51e1122a76a8">nvidia_cusolver_cu12-11.4.3.1-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.3.1-py3-none-win_amd64.whl#sha256=09dd7731ac5b0fc39c355cff20e6bb35bea881adf7c2b8f202633cbcd9f23521">nvidia_cusolver_cu12-11.4.3.1-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.4.55-py3-none-manylinux1_x86_64.whl#sha256=d49118cc5857e87353fdf8e06313429fe7e95b43c3b388e0b40ebb165468611b">nvidia_cusolver_cu12-11.4.4.55-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.4.55-py3-none-win_amd64.whl#sha256=5fe808110ceaf94accbd7c146879ca430f65cb96673cf08a27985155650d057e">nvidia_cusolver_cu12-11.4.4.55-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl#sha256=8a7ec542f0412294b15072fa7dab71d31334014a69f953004ea7a118206fe0dd">nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.5.107-py3-none-win_amd64.whl#sha256=74e0c3a24c78612192a74fcd90dd117f1cf21dea4822e66d89e8ea80e3cd2da5">nvidia_cusolver_cu12-11.4.5.107-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.0.53-py3-none-manylinux1_x86_64.whl#sha256=2efef82705a64688766b24b0ad9c100be5588d8c56129fec952a53161b84956c">nvidia_cusolver_cu12-11.5.0.53-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.0.53-py3-none-win_amd64.whl#sha256=1ba4aa7446847274b3e3ddf96c16adc5162f7cd0ffa1975b3c3121d1b0ef1a4c">nvidia_cusolver_cu12-11.5.0.53-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.1.129-py3-none-manylinux1_x86_64.whl#sha256=20d80ae53b5cab147594ccf89b49ede847aff77299671d9cac617fde5595b56d">nvidia_cusolver_cu12-11.5.1.129-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.1.129-py3-none-win_amd64.whl#sha256=976d7b30a3f8fa00bba7645faa320547200a57b6914d07f4973b7b4dc326f023">nvidia_cusolver_cu12-11.5.1.129-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.2.141-py3-none-manylinux1_x86_64.whl#sha256=5a85c4653ce34339a5688137f494a0f903e0f0532418550998167f00844161da">nvidia_cusolver_cu12-11.5.2.141-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.2.141-py3-none-win_amd64.whl#sha256=415c31ff308791be04f33c527abf329a3c4da1091a11166e693f52c2c8a8bf2d">nvidia_cusolver_cu12-11.5.2.141-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.3.52-py3-none-manylinux1_x86_64.whl#sha256=c806e563ece3e8390cc9e582458435068532dc28425f46f2026a2684671f7cd2">nvidia_cusolver_cu12-11.5.3.52-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.3.52-py3-none-win_amd64.whl#sha256=ea9a94ae016937e23dd6610493df7239d47d4a6a805c78bbbccbe07cda0a9e17">nvidia_cusolver_cu12-11.5.3.52-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux1_x86_64.whl#sha256=783a3279553feaf8e47af12cab1fa769ffd5e644ea876db3dc2252f35f9bf256">nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux1_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux2014_aarch64.whl#sha256=934511477d963cfd3a793bd43ac2823a753e542b2f884d7c34065068905eab40">nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.4.101-py3-none-win_amd64.whl#sha256=2c0b27909d7ca7eeffa9c67f88750093b98d540efacc2f709f42da253a676144">nvidia_cusolver_cu12-11.5.4.101-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_aarch64.whl#sha256=23960b6059207fcba310b4f921595f7c4a05ee765c3ad10559f2d4e824263eab">nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_x86_64.whl#sha256=30693d3865ae3f5a6aacf46e42549fb2d1fbb15b0189bc14fc0b2894e173769f">nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.0.99-py3-none-win_amd64.whl#sha256=53a06bf0579f94e49c57ac99b388b8ff929a8a304c41df35261bd30b196cb958">nvidia_cusolver_cu12-11.6.0.99-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_aarch64.whl#sha256=d338f155f174f90724bbde3758b7ac375a70ce8e706d70b018dd3375545fc84e">nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl#sha256=19e33fa442bcfd085b3086c4ebf7e8debc07cfe01e11513cc6d332fd918ac260">nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-win_amd64.whl#sha256=e77314c9d7b694fcebc84f58989f3aa4fb4cb442f12ca1a9bde50f5e8f6d1b9c">nvidia_cusolver_cu12-11.6.1.9-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_aarch64.whl#sha256=81974673826d33b641668945a089367ea92e73807271e182555904bf092c383e">nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_x86_64.whl#sha256=a7232e60a125a19038384a21e1d0db00d049f122a7427be3edca2d43256b2adb">nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.2.40-py3-none-win_amd64.whl#sha256=374875d2a1ac827eb2654eddad7bc60271abde2f8b0e81eb244dd93c4c2b9d1d">nvidia_cusolver_cu12-11.6.2.40-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_aarch64.whl#sha256=1b8b77d2fe8abe72bb722dafb708cceaeb81f1a03999477f20b33b34f46ab885">nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_x86_64.whl#sha256=93cfafacde4428b71778eeb092ec615a02a3d05404da1bcf91c53e3fa1bce42b">nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.3.83-py3-none-win_amd64.whl#sha256=6224732963cba312a84c78114b9a38c4ffabb2e2a6a120923ac99ba6f895c8cf">nvidia_cusolver_cu12-11.6.3.83-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_aarch64.whl#sha256=33473bfbcb00e73ae155eb2b949043496ec9d8b3b6d3e4dd3527f2bdf384757d">nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_x86_64.whl#sha256=53df36d3986f51a4665e748154ab226505da4783e0588a60f70b5dc5787b560d">nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.38-py3-none-win_amd64.whl#sha256=9796b2b78eda9113c1fef3cde43923d087d39aa0ad0a1d8c7b42a27110ba24be">nvidia_cusolver_cu12-11.6.4.38-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_aarch64.whl#sha256=1c799e473bbd369a34490322ebf6bbf8862831e199f5d6da6868d5f6f7332fff">nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_x86_64.whl#sha256=ec0419e653587d25f399736eaf1d26a6562d8bcaeb44b1e3daef87e13b669963">nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.69-py3-none-win_amd64.whl#sha256=07d9a1fc00049cba615ec3475eca5320943df3175b05d358d2559286bb7f1fa6">nvidia_cusolver_cu12-11.6.4.69-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_aarch64.whl#sha256=0ce237ef60acde1efc457335a2ddadfd7610b892d94efee7b776c64bb1cac9e0">nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=e9e49843a7707e42022babb9bcfa33c29857a93b88020c4e4434656a655b698c">nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.whl#sha256=6cf28f17f64107a0c4d7802be5ff5537b2130bfc112f25d5a30df227058ca0e6">nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux_2_27_aarch64.whl#sha256=dbbe4fc38ec1289c7e5230e16248365e375c3673c9c8bac5796e2e20db07f56e">nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux_2_27_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-win_amd64.whl#sha256=6813f9d8073f555444a8705f3ab0296d3e1cb37a16d694c5fc8b862a0d8706d7">nvidia_cusolver_cu12-11.7.1.2-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_aarch64.whl#sha256=0fd9e98246f43c15bee5561147ad235dfdf2d037f5d07c9d41af3f7f72feb7cc">nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_x86_64.whl#sha256=4d1354102f1e922cee9db51920dba9e2559877cf6ff5ad03a00d853adafb191b">nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.2.55-py3-none-win_amd64.whl#sha256=a5a516c55da5c5aba98420d9bc9bcab18245f21ec87338cc1f930eb18dd411ac">nvidia_cusolver_cu12-11.7.2.55-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_aarch64.whl#sha256=db9ed69dbef9715071232caa9b69c52ac7de3a95773c2db65bdba85916e4e5c0">nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl#sha256=4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450">nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.3.90-py3-none-win_amd64.whl#sha256=4a550db115fcabc4d495eb7d39ac8b58d4ab5d8e63274d3754df1c0ad6a22d34">nvidia_cusolver_cu12-11.7.3.90-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_aarch64.whl#sha256=75e64d827e391a4e0c75832c7c35ca24fdcadcd048b3de18dcc639a783187a7f">nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_x86_64.whl#sha256=7fb531b95d46f71ca9c296d49a59212ded0a8349560e1664e1b3ce4b35ec0bd7">nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.4.40-py3-none-win_amd64.whl#sha256=288993d2c3bd8167baa3f7b581e219175db576a54d2c36ad62b163a07de923c5">nvidia_cusolver_cu12-11.7.4.40-py3-none-win_amd64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_aarch64.whl#sha256=62efa83e4ace59a4c734d052bb72158e888aa7b770e1a5f601682f16fe5b4fd2">nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_aarch64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl#sha256=15da72d1340d29b5b3cf3fd100e3cd53421dde36002eda6ed93811af63c40d88">nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl</a><br/>
-  <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.5.82-py3-none-win_amd64.whl#sha256=77666337237716783c6269a658dea310195cddbd80a5b2919b1ba8735cec8efd">nvidia_cusolver_cu12-11.7.5.82-py3-none-win_amd64.whl</a><br/>
+  <span class="skip-link" data-nav-href="https://pypi.nvidia.com/nvidia-cusolver-cu12/#main-content" hidden>Skip to Content</span>
+  <header class="nv-header">
+    <div class="brand-container">
+      <span data-nav-href="https://pypi.nvidia.com/nvidia-cusolver-cu12/" data-nav-label="Package index home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="117" height="35" viewBox="0 0 117 35"
+          fill="none">
+          <path
+            d="M66.4201 15.476V29.238H70.2437V15.476H66.4201ZM36.3477 15.4573V29.238H40.2045V18.5408L43.2134 18.5513C44.2026 18.5513 44.8877 18.7928 45.3639 19.3097C45.9686 19.9653 46.2154 21.0212 46.2154 22.9532V29.238H49.9518V21.6243C49.9518 16.19 46.5447 15.4573 43.2122 15.4573H36.3477ZM72.5755 15.476V29.2368H78.7757C82.0795 29.2368 83.157 28.678 84.3241 27.4262C85.148 26.5465 85.6804 24.6168 85.6804 22.5075C85.6804 20.5732 85.2295 18.8477 84.4434 17.7732C83.0273 15.8517 80.987 15.476 77.9403 15.476H72.5755ZM76.367 18.472H78.0103C80.3949 18.472 81.9372 19.5605 81.9372 22.385C81.9372 25.2095 80.3949 26.2992 78.0103 26.2992H76.367V18.472ZM60.9085 15.476L57.7183 26.382L54.6613 15.476H50.5347L54.9011 29.2368H60.4104L64.8113 15.476H60.9096H60.9085ZM87.4591 29.2368H91.2827V15.476H87.458V29.2368H87.4591ZM98.176 15.4807L92.8377 29.2322H96.6073L97.4519 26.802H103.769L104.569 29.2322H108.661L103.283 15.4795H98.176V15.4807ZM100.657 17.9902L102.973 24.4325H98.2678L100.657 17.9902Z"
+            fill="#ffffff"></path>
+          <path
+            d="M11.6925 17.7697V15.8762C11.8738 15.8633 12.0563 15.8528 12.2422 15.847C17.3372 15.6837 20.68 20.2978 20.68 20.2978C20.68 20.2978 17.0699 25.3962 13.1992 25.3962C12.6415 25.3962 12.1423 25.3052 11.6925 25.1511V19.4077C13.6766 19.6515 14.0748 20.5417 15.2671 22.5623L17.919 20.2885C17.919 20.2885 15.9831 17.7067 12.7195 17.7067C12.3649 17.7067 12.0253 17.7323 11.6913 17.7685L11.6925 17.7697ZM11.6913 11.5128V14.342C11.8738 14.3268 12.0574 14.3152 12.241 14.3082C19.3259 14.0655 23.9425 20.2162 23.9425 20.2162C23.9425 20.2162 18.6408 26.7705 13.1166 26.7705C12.6105 26.7705 12.1366 26.7227 11.6913 26.6433V28.3922C12.0723 28.4412 12.4671 28.4703 12.8779 28.4703C18.0177 28.4703 21.7358 25.8021 25.3356 22.6428C25.9323 23.1281 28.3754 24.31 28.8781 24.828C25.4549 27.7412 17.4795 30.0885 12.9571 30.0885C12.521 30.0885 12.1022 30.0617 11.6913 30.022V32.479H31.2282V11.514H11.6925L11.6913 11.5128ZM11.6913 25.15V26.6433C6.93708 25.7812 5.6174 20.7575 5.6174 20.7575C5.6174 20.7575 7.89986 18.1862 11.6913 17.7697V19.4077C11.6913 19.4077 11.6867 19.4077 11.6845 19.4077C9.69462 19.165 8.14085 21.055 8.14085 21.055C8.14085 21.055 9.01183 24.2365 11.6925 25.1523L11.6913 25.15ZM3.24888 20.5417C3.24888 20.5417 6.06609 16.3148 11.6925 15.8773V14.3443C5.46134 14.853 0.0644531 20.2185 0.0644531 20.2185C0.0644531 20.2185 3.12036 29.2018 11.6925 30.0243V28.3945C5.40167 27.5895 3.24888 20.5417 3.24888 20.5417Z"
+            fill="#76B900"></path>
+        </svg></span>
+    </div>
+  </header>
+  <main id="main-content">
+    
+    <div>
+      <h1>Packages for nvidia-cusolver-cu12</h1>
+      <p class="page-description">Newest releases appear first.</p>
+      <ul class="nv-list">
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_aarch64.whl#sha256=62efa83e4ace59a4c734d052bb72158e888aa7b770e1a5f601682f16fe5b4fd2" data-requires-python="&gt;=3" data-core-metadata="sha256=0b83f6d3d2579d21798b3a3a4e64b9a885ac40d9a17eab3a691d61304f0b33c6" data-dist-info-metadata="sha256=0b83f6d3d2579d21798b3a3a4e64b9a885ac40d9a17eab3a691d61304f0b33c6"
+          >nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl#sha256=15da72d1340d29b5b3cf3fd100e3cd53421dde36002eda6ed93811af63c40d88" data-requires-python="&gt;=3" data-core-metadata="sha256=0b83f6d3d2579d21798b3a3a4e64b9a885ac40d9a17eab3a691d61304f0b33c6" data-dist-info-metadata="sha256=0b83f6d3d2579d21798b3a3a4e64b9a885ac40d9a17eab3a691d61304f0b33c6"
+          >nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.5.82-py3-none-win_amd64.whl#sha256=77666337237716783c6269a658dea310195cddbd80a5b2919b1ba8735cec8efd" data-requires-python="&gt;=3" data-core-metadata="sha256=0b83f6d3d2579d21798b3a3a4e64b9a885ac40d9a17eab3a691d61304f0b33c6" data-dist-info-metadata="sha256=0b83f6d3d2579d21798b3a3a4e64b9a885ac40d9a17eab3a691d61304f0b33c6"
+          >nvidia_cusolver_cu12-11.7.5.82-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_aarch64.whl#sha256=75e64d827e391a4e0c75832c7c35ca24fdcadcd048b3de18dcc639a783187a7f" data-requires-python="&gt;=3" data-core-metadata="sha256=0c9bd43c7b763e053df5f7d3aa10e689d0856bbea21bd6d5d9c2cf2904680ecd" data-dist-info-metadata="sha256=0c9bd43c7b763e053df5f7d3aa10e689d0856bbea21bd6d5d9c2cf2904680ecd"
+          >nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_x86_64.whl#sha256=7fb531b95d46f71ca9c296d49a59212ded0a8349560e1664e1b3ce4b35ec0bd7" data-requires-python="&gt;=3" data-core-metadata="sha256=0c9bd43c7b763e053df5f7d3aa10e689d0856bbea21bd6d5d9c2cf2904680ecd" data-dist-info-metadata="sha256=0c9bd43c7b763e053df5f7d3aa10e689d0856bbea21bd6d5d9c2cf2904680ecd"
+          >nvidia_cusolver_cu12-11.7.4.40-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.4.40-py3-none-win_amd64.whl#sha256=288993d2c3bd8167baa3f7b581e219175db576a54d2c36ad62b163a07de923c5" data-requires-python="&gt;=3" data-core-metadata="sha256=0c9bd43c7b763e053df5f7d3aa10e689d0856bbea21bd6d5d9c2cf2904680ecd" data-dist-info-metadata="sha256=0c9bd43c7b763e053df5f7d3aa10e689d0856bbea21bd6d5d9c2cf2904680ecd"
+          >nvidia_cusolver_cu12-11.7.4.40-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_aarch64.whl#sha256=db9ed69dbef9715071232caa9b69c52ac7de3a95773c2db65bdba85916e4e5c0" data-requires-python="&gt;=3" data-core-metadata="sha256=1f06a55dc8f2aef9eb20f018044bfa7731124698ba7b435d11c250c62eaf4dc3" data-dist-info-metadata="sha256=1f06a55dc8f2aef9eb20f018044bfa7731124698ba7b435d11c250c62eaf4dc3"
+          >nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl#sha256=4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450" data-requires-python="&gt;=3" data-core-metadata="sha256=1f06a55dc8f2aef9eb20f018044bfa7731124698ba7b435d11c250c62eaf4dc3" data-dist-info-metadata="sha256=1f06a55dc8f2aef9eb20f018044bfa7731124698ba7b435d11c250c62eaf4dc3"
+          >nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.3.90-py3-none-win_amd64.whl#sha256=4a550db115fcabc4d495eb7d39ac8b58d4ab5d8e63274d3754df1c0ad6a22d34" data-requires-python="&gt;=3" data-core-metadata="sha256=1f06a55dc8f2aef9eb20f018044bfa7731124698ba7b435d11c250c62eaf4dc3" data-dist-info-metadata="sha256=1f06a55dc8f2aef9eb20f018044bfa7731124698ba7b435d11c250c62eaf4dc3"
+          >nvidia_cusolver_cu12-11.7.3.90-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_aarch64.whl#sha256=0fd9e98246f43c15bee5561147ad235dfdf2d037f5d07c9d41af3f7f72feb7cc" data-requires-python="&gt;=3" data-core-metadata="sha256=6c29fd45dfde7170242a34761f2b2d4ac1112978e9ea32686f1fe8e1d2c647fb" data-dist-info-metadata="sha256=6c29fd45dfde7170242a34761f2b2d4ac1112978e9ea32686f1fe8e1d2c647fb"
+          >nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_x86_64.whl#sha256=4d1354102f1e922cee9db51920dba9e2559877cf6ff5ad03a00d853adafb191b" data-requires-python="&gt;=3" data-core-metadata="sha256=6c29fd45dfde7170242a34761f2b2d4ac1112978e9ea32686f1fe8e1d2c647fb" data-dist-info-metadata="sha256=6c29fd45dfde7170242a34761f2b2d4ac1112978e9ea32686f1fe8e1d2c647fb"
+          >nvidia_cusolver_cu12-11.7.2.55-py3-none-manylinux_2_27_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.2.55-py3-none-win_amd64.whl#sha256=a5a516c55da5c5aba98420d9bc9bcab18245f21ec87338cc1f930eb18dd411ac" data-requires-python="&gt;=3" data-core-metadata="sha256=6c29fd45dfde7170242a34761f2b2d4ac1112978e9ea32686f1fe8e1d2c647fb" data-dist-info-metadata="sha256=6c29fd45dfde7170242a34761f2b2d4ac1112978e9ea32686f1fe8e1d2c647fb"
+          >nvidia_cusolver_cu12-11.7.2.55-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_aarch64.whl#sha256=0ce237ef60acde1efc457335a2ddadfd7610b892d94efee7b776c64bb1cac9e0" data-requires-python="&gt;=3" data-core-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3" data-dist-info-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3"
+          >nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl#sha256=e9e49843a7707e42022babb9bcfa33c29857a93b88020c4e4434656a655b698c" data-requires-python="&gt;=3" data-core-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3" data-dist-info-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3"
+          >nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.whl#sha256=6cf28f17f64107a0c4d7802be5ff5537b2130bfc112f25d5a30df227058ca0e6" data-requires-python="&gt;=3" data-core-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3" data-dist-info-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3"
+          >nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux_2_27_aarch64.whl#sha256=dbbe4fc38ec1289c7e5230e16248365e375c3673c9c8bac5796e2e20db07f56e" data-requires-python="&gt;=3" data-core-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3" data-dist-info-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3"
+          >nvidia_cusolver_cu12-11.7.1.2-py3-none-manylinux_2_27_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.7.1.2-py3-none-win_amd64.whl#sha256=6813f9d8073f555444a8705f3ab0296d3e1cb37a16d694c5fc8b862a0d8706d7" data-requires-python="&gt;=3" data-core-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3" data-dist-info-metadata="sha256=56f212e6d79c1e31b9838ac4e3a012a9afe1cda3c14094aee43fba4e5de491c3"
+          >nvidia_cusolver_cu12-11.7.1.2-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_aarch64.whl#sha256=1c799e473bbd369a34490322ebf6bbf8862831e199f5d6da6868d5f6f7332fff" data-requires-python="&gt;=3" data-core-metadata="sha256=e6c8c67a23b20109a79eaaa284baba2d3b3bd34e19cc6ae3246985ed32741e90" data-dist-info-metadata="sha256=e6c8c67a23b20109a79eaaa284baba2d3b3bd34e19cc6ae3246985ed32741e90"
+          >nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_x86_64.whl#sha256=ec0419e653587d25f399736eaf1d26a6562d8bcaeb44b1e3daef87e13b669963" data-requires-python="&gt;=3" data-core-metadata="sha256=e6c8c67a23b20109a79eaaa284baba2d3b3bd34e19cc6ae3246985ed32741e90" data-dist-info-metadata="sha256=e6c8c67a23b20109a79eaaa284baba2d3b3bd34e19cc6ae3246985ed32741e90"
+          >nvidia_cusolver_cu12-11.6.4.69-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.69-py3-none-win_amd64.whl#sha256=07d9a1fc00049cba615ec3475eca5320943df3175b05d358d2559286bb7f1fa6" data-requires-python="&gt;=3" data-core-metadata="sha256=e6c8c67a23b20109a79eaaa284baba2d3b3bd34e19cc6ae3246985ed32741e90" data-dist-info-metadata="sha256=e6c8c67a23b20109a79eaaa284baba2d3b3bd34e19cc6ae3246985ed32741e90"
+          >nvidia_cusolver_cu12-11.6.4.69-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_aarch64.whl#sha256=33473bfbcb00e73ae155eb2b949043496ec9d8b3b6d3e4dd3527f2bdf384757d" data-requires-python="&gt;=3" data-core-metadata="sha256=f04fb856ef3e2e84b0cb87eae5ddfe20496e27ef2c1a474390ce62f6dfbfdbc8" data-dist-info-metadata="sha256=f04fb856ef3e2e84b0cb87eae5ddfe20496e27ef2c1a474390ce62f6dfbfdbc8"
+          >nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_x86_64.whl#sha256=53df36d3986f51a4665e748154ab226505da4783e0588a60f70b5dc5787b560d" data-requires-python="&gt;=3" data-core-metadata="sha256=f04fb856ef3e2e84b0cb87eae5ddfe20496e27ef2c1a474390ce62f6dfbfdbc8" data-dist-info-metadata="sha256=f04fb856ef3e2e84b0cb87eae5ddfe20496e27ef2c1a474390ce62f6dfbfdbc8"
+          >nvidia_cusolver_cu12-11.6.4.38-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.4.38-py3-none-win_amd64.whl#sha256=9796b2b78eda9113c1fef3cde43923d087d39aa0ad0a1d8c7b42a27110ba24be" data-requires-python="&gt;=3" data-core-metadata="sha256=f04fb856ef3e2e84b0cb87eae5ddfe20496e27ef2c1a474390ce62f6dfbfdbc8" data-dist-info-metadata="sha256=f04fb856ef3e2e84b0cb87eae5ddfe20496e27ef2c1a474390ce62f6dfbfdbc8"
+          >nvidia_cusolver_cu12-11.6.4.38-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_aarch64.whl#sha256=1b8b77d2fe8abe72bb722dafb708cceaeb81f1a03999477f20b33b34f46ab885" data-requires-python="&gt;=3" data-core-metadata="sha256=bf260898cea4a86dc04c3bd6c5c6d57c9081be875d1ef4b6bb8fa062ff9832d5" data-dist-info-metadata="sha256=bf260898cea4a86dc04c3bd6c5c6d57c9081be875d1ef4b6bb8fa062ff9832d5"
+          >nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_x86_64.whl#sha256=93cfafacde4428b71778eeb092ec615a02a3d05404da1bcf91c53e3fa1bce42b" data-requires-python="&gt;=3" data-core-metadata="sha256=bf260898cea4a86dc04c3bd6c5c6d57c9081be875d1ef4b6bb8fa062ff9832d5" data-dist-info-metadata="sha256=bf260898cea4a86dc04c3bd6c5c6d57c9081be875d1ef4b6bb8fa062ff9832d5"
+          >nvidia_cusolver_cu12-11.6.3.83-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.3.83-py3-none-win_amd64.whl#sha256=6224732963cba312a84c78114b9a38c4ffabb2e2a6a120923ac99ba6f895c8cf" data-requires-python="&gt;=3" data-core-metadata="sha256=bf260898cea4a86dc04c3bd6c5c6d57c9081be875d1ef4b6bb8fa062ff9832d5" data-dist-info-metadata="sha256=bf260898cea4a86dc04c3bd6c5c6d57c9081be875d1ef4b6bb8fa062ff9832d5"
+          >nvidia_cusolver_cu12-11.6.3.83-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_aarch64.whl#sha256=81974673826d33b641668945a089367ea92e73807271e182555904bf092c383e" data-requires-python="&gt;=3" data-core-metadata="sha256=3eca4be903526ce82f6834922248f42b5146c35a84ee63bd7371d7a0eacf4a24" data-dist-info-metadata="sha256=3eca4be903526ce82f6834922248f42b5146c35a84ee63bd7371d7a0eacf4a24"
+          >nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_x86_64.whl#sha256=a7232e60a125a19038384a21e1d0db00d049f122a7427be3edca2d43256b2adb" data-requires-python="&gt;=3" data-core-metadata="sha256=3eca4be903526ce82f6834922248f42b5146c35a84ee63bd7371d7a0eacf4a24" data-dist-info-metadata="sha256=3eca4be903526ce82f6834922248f42b5146c35a84ee63bd7371d7a0eacf4a24"
+          >nvidia_cusolver_cu12-11.6.2.40-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.2.40-py3-none-win_amd64.whl#sha256=374875d2a1ac827eb2654eddad7bc60271abde2f8b0e81eb244dd93c4c2b9d1d" data-requires-python="&gt;=3" data-core-metadata="sha256=3eca4be903526ce82f6834922248f42b5146c35a84ee63bd7371d7a0eacf4a24" data-dist-info-metadata="sha256=3eca4be903526ce82f6834922248f42b5146c35a84ee63bd7371d7a0eacf4a24"
+          >nvidia_cusolver_cu12-11.6.2.40-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_aarch64.whl#sha256=d338f155f174f90724bbde3758b7ac375a70ce8e706d70b018dd3375545fc84e" data-requires-python="&gt;=3" data-core-metadata="sha256=dea31c7d1f28c9f777f809353bee991d585756cbe3a85163795063f6ada5665d" data-dist-info-metadata="sha256=dea31c7d1f28c9f777f809353bee991d585756cbe3a85163795063f6ada5665d"
+          >nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl#sha256=19e33fa442bcfd085b3086c4ebf7e8debc07cfe01e11513cc6d332fd918ac260" data-requires-python="&gt;=3" data-core-metadata="sha256=1b216c4ff7bac84406a18c07c361199a06411174c5e0ad3babc75850e43e536f" data-dist-info-metadata="sha256=1b216c4ff7bac84406a18c07c361199a06411174c5e0ad3babc75850e43e536f"
+          >nvidia_cusolver_cu12-11.6.1.9-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.1.9-py3-none-win_amd64.whl#sha256=e77314c9d7b694fcebc84f58989f3aa4fb4cb442f12ca1a9bde50f5e8f6d1b9c" data-requires-python="&gt;=3" data-core-metadata="sha256=1b216c4ff7bac84406a18c07c361199a06411174c5e0ad3babc75850e43e536f" data-dist-info-metadata="sha256=1b216c4ff7bac84406a18c07c361199a06411174c5e0ad3babc75850e43e536f"
+          >nvidia_cusolver_cu12-11.6.1.9-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_aarch64.whl#sha256=23960b6059207fcba310b4f921595f7c4a05ee765c3ad10559f2d4e824263eab" data-requires-python="&gt;=3" data-core-metadata="sha256=7e3f93aa3e277f162473e48ee41d8acb6bf4cecb2aad34249f5ce0aae7a02465" data-dist-info-metadata="sha256=7e3f93aa3e277f162473e48ee41d8acb6bf4cecb2aad34249f5ce0aae7a02465"
+          >nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_x86_64.whl#sha256=30693d3865ae3f5a6aacf46e42549fb2d1fbb15b0189bc14fc0b2894e173769f" data-requires-python="&gt;=3" data-core-metadata="sha256=7e3f93aa3e277f162473e48ee41d8acb6bf4cecb2aad34249f5ce0aae7a02465" data-dist-info-metadata="sha256=7e3f93aa3e277f162473e48ee41d8acb6bf4cecb2aad34249f5ce0aae7a02465"
+          >nvidia_cusolver_cu12-11.6.0.99-py3-none-manylinux2014_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.6.0.99-py3-none-win_amd64.whl#sha256=53a06bf0579f94e49c57ac99b388b8ff929a8a304c41df35261bd30b196cb958" data-requires-python="&gt;=3" data-core-metadata="sha256=7e3f93aa3e277f162473e48ee41d8acb6bf4cecb2aad34249f5ce0aae7a02465" data-dist-info-metadata="sha256=7e3f93aa3e277f162473e48ee41d8acb6bf4cecb2aad34249f5ce0aae7a02465"
+          >nvidia_cusolver_cu12-11.6.0.99-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux1_x86_64.whl#sha256=783a3279553feaf8e47af12cab1fa769ffd5e644ea876db3dc2252f35f9bf256" data-requires-python="&gt;=3" data-core-metadata="sha256=f9260c1b21f0aa2457a52099b9710e285ecee6e3a38af88b00830097f6cf78eb" data-dist-info-metadata="sha256=f9260c1b21f0aa2457a52099b9710e285ecee6e3a38af88b00830097f6cf78eb"
+          >nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux2014_aarch64.whl#sha256=934511477d963cfd3a793bd43ac2823a753e542b2f884d7c34065068905eab40" data-requires-python="&gt;=3" data-core-metadata="sha256=f9260c1b21f0aa2457a52099b9710e285ecee6e3a38af88b00830097f6cf78eb" data-dist-info-metadata="sha256=f9260c1b21f0aa2457a52099b9710e285ecee6e3a38af88b00830097f6cf78eb"
+          >nvidia_cusolver_cu12-11.5.4.101-py3-none-manylinux2014_aarch64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.4.101-py3-none-win_amd64.whl#sha256=2c0b27909d7ca7eeffa9c67f88750093b98d540efacc2f709f42da253a676144" data-requires-python="&gt;=3" data-core-metadata="sha256=f9260c1b21f0aa2457a52099b9710e285ecee6e3a38af88b00830097f6cf78eb" data-dist-info-metadata="sha256=f9260c1b21f0aa2457a52099b9710e285ecee6e3a38af88b00830097f6cf78eb"
+          >nvidia_cusolver_cu12-11.5.4.101-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.3.52-py3-none-manylinux1_x86_64.whl#sha256=c806e563ece3e8390cc9e582458435068532dc28425f46f2026a2684671f7cd2" data-requires-python="&gt;=3" data-core-metadata="sha256=11bb99a7f0d2037744417796c944771cd7808392894f57a2ae16694ddd3d8506" data-dist-info-metadata="sha256=11bb99a7f0d2037744417796c944771cd7808392894f57a2ae16694ddd3d8506"
+          >nvidia_cusolver_cu12-11.5.3.52-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.3.52-py3-none-win_amd64.whl#sha256=ea9a94ae016937e23dd6610493df7239d47d4a6a805c78bbbccbe07cda0a9e17" data-requires-python="&gt;=3" data-core-metadata="sha256=11bb99a7f0d2037744417796c944771cd7808392894f57a2ae16694ddd3d8506" data-dist-info-metadata="sha256=11bb99a7f0d2037744417796c944771cd7808392894f57a2ae16694ddd3d8506"
+          >nvidia_cusolver_cu12-11.5.3.52-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.2.141-py3-none-manylinux1_x86_64.whl#sha256=5a85c4653ce34339a5688137f494a0f903e0f0532418550998167f00844161da" data-requires-python="&gt;=3" data-core-metadata="sha256=a1f322582f15c43fb937928a506a6d123518d9be2a1ac891f462a7e86eb57cd0" data-dist-info-metadata="sha256=a1f322582f15c43fb937928a506a6d123518d9be2a1ac891f462a7e86eb57cd0"
+          >nvidia_cusolver_cu12-11.5.2.141-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.2.141-py3-none-win_amd64.whl#sha256=415c31ff308791be04f33c527abf329a3c4da1091a11166e693f52c2c8a8bf2d" data-requires-python="&gt;=3" data-core-metadata="sha256=a1f322582f15c43fb937928a506a6d123518d9be2a1ac891f462a7e86eb57cd0" data-dist-info-metadata="sha256=a1f322582f15c43fb937928a506a6d123518d9be2a1ac891f462a7e86eb57cd0"
+          >nvidia_cusolver_cu12-11.5.2.141-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.1.129-py3-none-manylinux1_x86_64.whl#sha256=20d80ae53b5cab147594ccf89b49ede847aff77299671d9cac617fde5595b56d" data-requires-python="&gt;=3" data-core-metadata="sha256=90f2a52996247bed894ca88173c9eb1b8c22556f992de0d390b3bce27db64c45" data-dist-info-metadata="sha256=90f2a52996247bed894ca88173c9eb1b8c22556f992de0d390b3bce27db64c45"
+          >nvidia_cusolver_cu12-11.5.1.129-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.1.129-py3-none-win_amd64.whl#sha256=976d7b30a3f8fa00bba7645faa320547200a57b6914d07f4973b7b4dc326f023" data-requires-python="&gt;=3" data-core-metadata="sha256=90f2a52996247bed894ca88173c9eb1b8c22556f992de0d390b3bce27db64c45" data-dist-info-metadata="sha256=90f2a52996247bed894ca88173c9eb1b8c22556f992de0d390b3bce27db64c45"
+          >nvidia_cusolver_cu12-11.5.1.129-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.0.53-py3-none-manylinux1_x86_64.whl#sha256=2efef82705a64688766b24b0ad9c100be5588d8c56129fec952a53161b84956c" data-requires-python="&gt;=3" data-core-metadata="sha256=c97c0802aab2ec31c0964239a3fed3e4a392500876a0b041607d4d4df0a9a803" data-dist-info-metadata="sha256=c97c0802aab2ec31c0964239a3fed3e4a392500876a0b041607d4d4df0a9a803"
+          >nvidia_cusolver_cu12-11.5.0.53-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.5.0.53-py3-none-win_amd64.whl#sha256=1ba4aa7446847274b3e3ddf96c16adc5162f7cd0ffa1975b3c3121d1b0ef1a4c" data-requires-python="&gt;=3" data-core-metadata="sha256=c97c0802aab2ec31c0964239a3fed3e4a392500876a0b041607d4d4df0a9a803" data-dist-info-metadata="sha256=c97c0802aab2ec31c0964239a3fed3e4a392500876a0b041607d4d4df0a9a803"
+          >nvidia_cusolver_cu12-11.5.0.53-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl#sha256=8a7ec542f0412294b15072fa7dab71d31334014a69f953004ea7a118206fe0dd" data-requires-python="&gt;=3" data-core-metadata="sha256=6fc6719f1dd9548c2db532819f38155e35eef3efe944beb006460c4d5ee2ea00" data-dist-info-metadata="sha256=6fc6719f1dd9548c2db532819f38155e35eef3efe944beb006460c4d5ee2ea00"
+          >nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.5.107-py3-none-win_amd64.whl#sha256=74e0c3a24c78612192a74fcd90dd117f1cf21dea4822e66d89e8ea80e3cd2da5" data-requires-python="&gt;=3" data-core-metadata="sha256=6fc6719f1dd9548c2db532819f38155e35eef3efe944beb006460c4d5ee2ea00" data-dist-info-metadata="sha256=6fc6719f1dd9548c2db532819f38155e35eef3efe944beb006460c4d5ee2ea00"
+          >nvidia_cusolver_cu12-11.4.5.107-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.4.55-py3-none-manylinux1_x86_64.whl#sha256=d49118cc5857e87353fdf8e06313429fe7e95b43c3b388e0b40ebb165468611b" data-requires-python="&gt;=3" data-core-metadata="sha256=4af18efd66083be7ddc7b169eb51a81e138b7df873760f45c8d16b0b4eecb6b0" data-dist-info-metadata="sha256=4af18efd66083be7ddc7b169eb51a81e138b7df873760f45c8d16b0b4eecb6b0"
+          >nvidia_cusolver_cu12-11.4.4.55-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.4.55-py3-none-win_amd64.whl#sha256=5fe808110ceaf94accbd7c146879ca430f65cb96673cf08a27985155650d057e" data-requires-python="&gt;=3" data-core-metadata="sha256=4af18efd66083be7ddc7b169eb51a81e138b7df873760f45c8d16b0b4eecb6b0" data-dist-info-metadata="sha256=4af18efd66083be7ddc7b169eb51a81e138b7df873760f45c8d16b0b4eecb6b0"
+          >nvidia_cusolver_cu12-11.4.4.55-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.3.1-py3-none-manylinux1_x86_64.whl#sha256=bc388e66d52ac9d1a37f198c77843dd4883d48553fcc220d95fd51e1122a76a8" data-requires-python="&gt;=3" data-core-metadata="sha256=3ea4367d9654ca52a901a61eac09510defbbfedcd6f241b6402cf43e1f671b1c" data-dist-info-metadata="sha256=3ea4367d9654ca52a901a61eac09510defbbfedcd6f241b6402cf43e1f671b1c"
+          >nvidia_cusolver_cu12-11.4.3.1-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.3.1-py3-none-win_amd64.whl#sha256=09dd7731ac5b0fc39c355cff20e6bb35bea881adf7c2b8f202633cbcd9f23521" data-requires-python="&gt;=3" data-core-metadata="sha256=3ea4367d9654ca52a901a61eac09510defbbfedcd6f241b6402cf43e1f671b1c" data-dist-info-metadata="sha256=3ea4367d9654ca52a901a61eac09510defbbfedcd6f241b6402cf43e1f671b1c"
+          >nvidia_cusolver_cu12-11.4.3.1-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.2.57-py3-none-manylinux1_x86_64.whl#sha256=3d63b420aac002c2ca4cb825805c7cfb420254b117ba6537a7d8025d56471ee3" data-requires-python="&gt;=3" data-core-metadata="sha256=b72e718b6fc37f4af1803b1050dd0018cd86336dbe27c89fb75d3ce9dc67726b" data-dist-info-metadata="sha256=b72e718b6fc37f4af1803b1050dd0018cd86336dbe27c89fb75d3ce9dc67726b"
+          >nvidia_cusolver_cu12-11.4.2.57-py3-none-manylinux1_x86_64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia_cusolver_cu12-11.4.2.57-py3-none-win_amd64.whl#sha256=8866cf998e6d1ea2751e23e29c15db871b7fd0cf4a52e7c462927ef8a8fa7f2c" data-requires-python="&gt;=3" data-core-metadata="sha256=176453518605f6cb0b5788a69fa62c0e8b1453679fd7ba9dca127b270fd5cf65" data-dist-info-metadata="sha256=176453518605f6cb0b5788a69fa62c0e8b1453679fd7ba9dca127b270fd5cf65"
+          >nvidia_cusolver_cu12-11.4.2.57-py3-none-win_amd64.whl</a>
+          </li>
+        
+          <li>
+          <a href="https://pypi.nvidia.com/nvidia-cusolver-cu12/nvidia-cusolver-cu12-0.0.1.dev5.tar.gz#sha256=062abc7e3433f167ac3fe4936c4722c4b9e3f0fda2d6e7cbff6621f69780e245"
+          >nvidia-cusolver-cu12-0.0.1.dev5.tar.gz</a>
+          </li>
+        
+      </ul>
+    </div>
+
+  </main>
+  <footer class="nv-footer">
+    <div class="nv-footer-container">
+      <svg class="nv-logo" role="img" aria-label="NVIDIA" xmlns="http://www.w3.org/2000/svg" width="117" height="35" viewBox="0 0 117 35" fill="none">
+        <path
+          d="M66.4201 15.476V29.238H70.2437V15.476H66.4201ZM36.3477 15.4573V29.238H40.2045V18.5408L43.2134 18.5513C44.2026 18.5513 44.8877 18.7928 45.3639 19.3097C45.9686 19.9653 46.2154 21.0212 46.2154 22.9532V29.238H49.9518V21.6243C49.9518 16.19 46.5447 15.4573 43.2122 15.4573H36.3477ZM72.5755 15.476V29.2368H78.7757C82.0795 29.2368 83.157 28.678 84.3241 27.4262C85.148 26.5465 85.6804 24.6168 85.6804 22.5075C85.6804 20.5732 85.2295 18.8477 84.4434 17.7732C83.0273 15.8517 80.987 15.476 77.9403 15.476H72.5755ZM76.367 18.472H78.0103C80.3949 18.472 81.9372 19.5605 81.9372 22.385C81.9372 25.2095 80.3949 26.2992 78.0103 26.2992H76.367V18.472ZM60.9085 15.476L57.7183 26.382L54.6613 15.476H50.5347L54.9011 29.2368H60.4104L64.8113 15.476H60.9096H60.9085ZM87.4591 29.2368H91.2827V15.476H87.458V29.2368H87.4591ZM98.176 15.4807L92.8377 29.2322H96.6073L97.4519 26.802H103.769L104.569 29.2322H108.661L103.283 15.4795H98.176V15.4807ZM100.657 17.9902L102.973 24.4325H98.2678L100.657 17.9902Z"
+          fill="#000000"></path>
+        <path
+          d="M11.6925 17.7697V15.8762C11.8738 15.8633 12.0563 15.8528 12.2422 15.847C17.3372 15.6837 20.68 20.2978 20.68 20.2978C20.68 20.2978 17.0699 25.3962 13.1992 25.3962C12.6415 25.3962 12.1423 25.3052 11.6925 25.1511V19.4077C13.6766 19.6515 14.0748 20.5417 15.2671 22.5623L17.919 20.2885C17.919 20.2885 15.9831 17.7067 12.7195 17.7067C12.3649 17.7067 12.0253 17.7323 11.6913 17.7685L11.6925 17.7697ZM11.6913 11.5128V14.342C11.8738 14.3268 12.0574 14.3152 12.241 14.3082C19.3259 14.0655 23.9425 20.2162 23.9425 20.2162C23.9425 20.2162 18.6408 26.7705 13.1166 26.7705C12.6105 26.7705 12.1366 26.7227 11.6913 26.6433V28.3922C12.0723 28.4412 12.4671 28.4703 12.8779 28.4703C18.0177 28.4703 21.7358 25.8021 25.3356 22.6428C25.9323 23.1281 28.3754 24.31 28.8781 24.828C25.4549 27.7412 17.4795 30.0885 12.9571 30.0885C12.521 30.0885 12.1022 30.0617 11.6913 30.022V32.479H31.2282V11.514H11.6925L11.6913 11.5128ZM11.6913 25.15V26.6433C6.93708 25.7812 5.6174 20.7575 5.6174 20.7575C5.6174 20.7575 7.89986 18.1862 11.6913 17.7697V19.4077C11.6913 19.4077 11.6867 19.4077 11.6845 19.4077C9.69462 19.165 8.14085 21.055 8.14085 21.055C8.14085 21.055 9.01183 24.2365 11.6925 25.1523L11.6913 25.15ZM3.24888 20.5417C3.24888 20.5417 6.06609 16.3148 11.6925 15.8773V14.3443C5.46134 14.853 0.0644531 20.2185 0.0644531 20.2185C0.0644531 20.2185 3.12036 29.2018 11.6925 30.0243V28.3945C5.40167 27.5895 3.24888 20.5417 3.24888 20.5417Z"
+          fill="#76B900"></path>
+      </svg>
+      <ul class="footer-list">
+        <li>
+          <span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</span>
+        </li>
+        <li><span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy
+            Choices</span> </li>
+        <li><span class="legal-link" data-nav-href="https://developer.nvidia.com/legal/terms">Terms of Use</span>
+        </li>
+        <li><span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</span>
+        </li>
+        <li><span class="legal-link" data-nav-href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate
+            Policies</span> </li>
+        <li><span class="legal-link" data-nav-href="https://developer.nvidia.com/contact">Contact</span> </li>
+      </ul>
+      <p class="copyright">Copyright © 2026 NVIDIA Corporation</p>
+    </div>
+  </footer>
+  <script>
+    // PEP 503 clients treat every anchor as a project or file link, so pages ship
+    // only package anchors. Navigation links are restored for browsers here.
+    document.querySelectorAll("[data-nav-href]").forEach(function (el) {
+      var link = document.createElement("a");
+      link.href = el.getAttribute("data-nav-href");
+      if (el.className) link.className = el.className;
+      if (el.hasAttribute("data-nav-label")) link.setAttribute("aria-label", el.getAttribute("data-nav-label"));
+      while (el.firstChild) link.appendChild(el.firstChild);
+      el.replaceWith(link);
+    });
+  </script>
+  
 </body>
+
 </html>
